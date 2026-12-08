@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FloriApp.Views.CajaRegistroPage"
+             Title="Registro de Caja">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Datos de la Caja" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Configura el cliente, tipo de caja y etiqueta de empaque."
+                           Style="{StaticResource SubtituloLabel}" />
+
+                    <Label Text="Cliente *" Style="{StaticResource CampoEtiqueta}" />
+                    <Border Style="{StaticResource InputContainer}">
+                        <Entry x:Name="ClienteEntry"
+                               Placeholder="Ej. Rosas del Norte S.A."
+                               ReturnType="Next" />
+                    </Border>
+
+                    <Label Text="Código de Etiqueta *" Style="{StaticResource CampoEtiqueta}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Border Grid.Column="0" Style="{StaticResource InputContainer}">
+                            <Entry x:Name="EtiquetaEntry"
+                                   Placeholder="Ej. FL-2026-001"
+                                   ReturnType="Done" />
+                        </Border>
+                        <Button Grid.Column="1"
+                                Text="Auto"
+                                BackgroundColor="{StaticResource PrimaryLight}"
+                                TextColor="{StaticResource Primary}"
+                                FontAttributes="Bold"
+                                CornerRadius="10"
+                                Padding="14,0"
+                                Clicked="OnGenerarEtiquetaClicked" />
+                    </Grid>
+
+                    <Label Text="Tipo de Caja *" Style="{StaticResource CampoEtiqueta}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button x:Name="TipoQbBtn"
+                                Grid.Column="0"
+                                Text="QB (Máx. 4)"
+                                HeightRequest="48"
+                                CornerRadius="12"
+                                FontAttributes="Bold"
+                                Clicked="OnTipoCajaClicked" />
+                        <Button x:Name="TipoHbBtn"
+                                Grid.Column="1"
+                                Text="HB (Máx. 8)"
+                                HeightRequest="48"
+                                CornerRadius="12"
+                                FontAttributes="Bold"
+                                Clicked="OnTipoCajaClicked" />
+                    </Grid>
+
+                    <Border BackgroundColor="{StaticResource SecondaryLight}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="12"
+                            Margin="0,6,0,0">
+                        <Label x:Name="CapacidadInfoLabel"
+                               Text="Cuarto de Caja (QB): admite hasta 4 bonches válidos. Los bonches rechazados no ocupan cupo."
+                               FontSize="12"
+                               TextColor="{StaticResource Secondary}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Guardar Caja"
+                    Style="{StaticResource BotonPrimario}"
+                    Clicked="OnGuardarClicked" />
+
+            <Button Text="Cancelar"
+                    Style="{StaticResource BotonContorno}"
+                    Clicked="OnCancelarClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:FloriApp.Models"
+             x:Class="FloriApp.Views.CajasListPage"
+             Title="FloriApp • Empaque">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16,12,16,16" RowSpacing="12">
+
+        <!-- Cabecera resumen -->
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource Primary}"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 16"
+                Padding="16">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="6">
+                <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                    <Label Text="Gestión de Cajas de Rosas"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                    <Label x:Name="ResumenGeneralLabel"
+                           Text="Sin conexión • SQLite local"
+                           FontSize="12"
+                           TextColor="#FCE8EE" />
+                </VerticalStackLayout>
+
+                <Button Grid.Row="0" Grid.Column="1"
+                        Text="Rechazos"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        BackgroundColor="#741230"
+                        TextColor="White"
+                        CornerRadius="10"
+                        Padding="12,6"
+                        HeightRequest="36"
+                        Clicked="OnReporteRechazosClicked" />
+
+                <Label Grid.Row="1" Grid.ColumnSpan="2"
+                       x:Name="ContadoresHeaderLabel"
+                       Text="0 cajas registradas"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       Margin="0,4,0,0" />
+            </Grid>
+        </Border>
+
+        <!-- Filtros de estado -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button x:Name="FiltroTodasBtn"
+                    Grid.Column="0"
+                    Text="Todas"
+                    HeightRequest="38"
+                    CornerRadius="10"
+                    FontSize="13"
+                    Clicked="OnFiltroClicked" />
+            <Button x:Name="FiltroArmandoBtn"
+                    Grid.Column="1"
+                    Text="Armando"
+                    HeightRequest="38"
+                    CornerRadius="10"
+                    FontSize="13"
+                    Clicked="OnFiltroClicked" />
+            <Button x:Name="FiltroCerradaBtn"
+                    Grid.Column="2"
+                    Text="Cerradas"
+                    HeightRequest="38"
+                    CornerRadius="10"
+                    FontSize="13"
+                    Clicked="OnFiltroClicked" />
+        </Grid>
+
+        <!-- Lista de cajas -->
+        <CollectionView Grid.Row="2"
+                        x:Name="CajasCollectionView"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center"
+                                     HorizontalOptions="Center"
+                                     Spacing="8"
+                                     Padding="24">
+                    <Label Text="No hay cajas en esta vista"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="Presiona '+ Nueva Caja' para iniciar el empaque de rosas."
+                           FontSize="13"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:CajaResumen">
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,10">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCajaTapped" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                                <Label Grid.Column="0"
+                                       Text="{Binding CodigoEtiqueta}"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}"
+                                       VerticalOptions="Center" />
+
+                                <Border Grid.Column="1"
+                                        BackgroundColor="{Binding TipoFondoColor}"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        Padding="8,3">
+                                    <Label Text="{Binding TipoCaja}"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding TipoTextoColor}" />
+                                </Border>
+
+                                <Border Grid.Column="2"
+                                        BackgroundColor="{Binding EstadoFondoColor}"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        Padding="8,3">
+                                    <Label Text="{Binding Estado}"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding EstadoTextoColor}" />
+                                </Border>
+                            </Grid>
+
+                            <Label Text="{Binding Cliente, StringFormat='Cliente: {0}'}"
+                                   FontSize="14"
+                                   TextColor="{StaticResource TextSecondary}" />
+
+                            <ProgressBar Progress="{Binding Progreso}"
+                                         ProgressColor="{StaticResource Secondary}"
+                                         BackgroundColor="#F0E2E6"
+                                         HeightRequest="6" />
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0"
+                                       Text="{Binding ResumenConteo}"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding FechaCierreTexto}"
+                                       FontSize="11"
+                                       TextColor="{StaticResource TextMuted}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Botón principal -->
+        <Button Grid.Row="3"
+                Text="+ Nueva Caja"
+                Style="{StaticResource BotonPrimario}"
+                Clicked="OnNuevaCajaClicked" />
+    </Grid>
+</ContentPage>

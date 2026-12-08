@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:FloriApp.Models"
+             x:Class="FloriApp.Views.ReporteRechazosPage"
+             Title="Reporte de Rechazos">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16,12,16,16" RowSpacing="12">
+
+        <!-- Resumen de rechazos -->
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource DangerLight}"
+                Stroke="#F5C6CB"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14"
+                Padding="14">
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" RowSpacing="6">
+                <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                    <Label x:Name="TotalBonchesLabel"
+                           Text="0"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Danger}" />
+                    <Label Text="Bonches rechazados"
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                    <Label x:Name="TotalTallosLabel"
+                           Text="0"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Danger}" />
+                    <Label Text="Tallos rechazados"
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+
+                <Label Grid.Row="1" Grid.ColumnSpan="2"
+                       x:Name="CausaPrincipalLabel"
+                       Text="Causa principal: -"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}" />
+            </Grid>
+        </Border>
+
+        <!-- Buscador -->
+        <Border Grid.Row="1" Style="{StaticResource InputContainer}">
+            <SearchBar x:Name="FiltroSearchBar"
+                       Placeholder="Buscar por causa, variedad, bloque o cosechador..."
+                       TextChanged="OnFiltroTextChanged"
+                       BackgroundColor="Transparent" />
+        </Border>
+
+        <!-- Listado -->
+        <CollectionView Grid.Row="2"
+                        x:Name="RechazosCollectionView"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center"
+                                     HorizontalOptions="Center"
+                                     Padding="24"
+                                     Spacing="6">
+                    <Label Text="Sin bonches rechazados"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource Secondary}" />
+                    <Label Text="¡Excelente calidad! No hay rechazos registrados con ese filtro."
+                           FontSize="13"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:RechazoReporteItem">
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,8">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnRechazoTapped" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0"
+                                       Text="{Binding CausaRechazo}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Danger}" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding CodigoEtiqueta}"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}" />
+                            </Grid>
+
+                            <Label Text="{Binding VariedadTexto}"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}" />
+
+                            <Label Text="{Binding OrigenTexto}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}" />
+
+                            <Label Text="{Binding CajaTexto}"
+                                   FontSize="11"
+                                   TextColor="{StaticResource TextMuted}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

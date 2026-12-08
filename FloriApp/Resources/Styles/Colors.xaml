@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Paleta Florícola FloriApp -->
+    <Color x:Key="Primary">#9E1B42</Color>
+    <Color x:Key="PrimaryDark">#741230</Color>
+    <Color x:Key="PrimaryLight">#FCE8EE</Color>
+    <Color x:Key="Secondary">#2E7D5B</Color>
+    <Color x:Key="SecondaryLight">#E8F5EE</Color>
+    <Color x:Key="AccentPetal">#D84A71</Color>
+
+    <Color x:Key="PageBackground">#FDF8F9</Color>
+    <Color x:Key="CardBackground">#FFFFFF</Color>
+    <Color x:Key="CardBorder">#F0E2E6</Color>
+
+    <Color x:Key="TextPrimary">#2B1B20</Color>
+    <Color x:Key="TextSecondary">#6E5860</Color>
+    <Color x:Key="TextMuted">#9B858D</Color>
+
+    <Color x:Key="Danger">#C62828</Color>
+    <Color x:Key="DangerLight">#FDECEA</Color>
+    <Color x:Key="Warning">#B45309</Color>
+    <Color x:Key="WarningLight">#FFF3E0</Color>
+
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+
+</ResourceDictionary>

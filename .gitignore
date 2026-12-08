@@ -1,0 +1,55 @@
+# Visual Studio / .NET / MAUI
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+**/packages/
+
+# Android / MAUI
+*.apk
+*.aab
+*.apks
+*.keystore
+*.jks
+**/Android/obj/
+**/Android/bin/
+**/iOS/obj/
+**/iOS/bin/
+**/MacCatalyst/obj/
+**/MacCatalyst/bin/
+**/Windows/obj/
+**/Windows/bin/
+
+# SQLite local files
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db

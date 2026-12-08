@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FloriApp.Views.BoncheFormPage"
+             Title="Registro de Bonche">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Datos del Bonche" Style="{StaticResource TituloSeccion}" />
+
+                    <Label Text="Variedad *" Style="{StaticResource CampoEtiqueta}" />
+                    <Border Style="{StaticResource InputContainer}">
+                        <Picker x:Name="VariedadPicker"
+                                Title="Selecciona una variedad"
+                                ItemDisplayBinding="{Binding DescripcionCompleta}"
+                                SelectedIndexChanged="OnVariedadChanged" />
+                    </Border>
+
+                    <Label x:Name="RangoVariedadLabel"
+                           Text="Selecciona una variedad para ver el rango de longitud permitido."
+                           FontSize="12"
+                           TextColor="{StaticResource Primary}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Longitud (cm) *" Style="{StaticResource CampoEtiqueta}" />
+                            <Border Style="{StaticResource InputContainer}">
+                                <Entry x:Name="LongitudEntry"
+                                       Keyboard="Numeric"
+                                       Placeholder="Ej. 60"
+                                       TextChanged="OnLongitudTextChanged" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Tallos (automático)" Style="{StaticResource CampoEtiqueta}" />
+                            <Border BackgroundColor="{StaticResource SecondaryLight}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="12,10"
+                                    HeightRequest="46">
+                                <Label x:Name="TallosCalculadosLabel"
+                                       Text="25 tallos"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Secondary}"
+                                       VerticalOptions="Center"
+                                       HorizontalTextAlignment="Center" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label x:Name="ReglaTallosHintLabel"
+                           Text="Regla: 25 tallos por bonche (20 tallos si mide 80 cm o más)."
+                           FontSize="11"
+                           TextColor="{StaticResource TextMuted}" />
+
+                    <Label Text="Bloque *" Style="{StaticResource CampoEtiqueta}" />
+                    <Border Style="{StaticResource InputContainer}">
+                        <Entry x:Name="BloqueEntry"
+                               Placeholder="Ej. B-04"
+                               ReturnType="Next" />
+                    </Border>
+
+                    <Label Text="Cosechador *" Style="{StaticResource CampoEtiqueta}" />
+                    <Border Style="{StaticResource InputContainer}">
+                        <Entry x:Name="CosechadorEntry"
+                               Placeholder="Ej. María López"
+                               ReturnType="Done" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sección de rechazo -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="¿Bonche Rechazado?"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}" />
+                            <Label Text="Los bonches rechazados no cuentan en la capacidad de la caja."
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextMuted}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1"
+                                x:Name="RechazadoSwitch"
+                                OnColor="{StaticResource Danger}"
+                                Toggled="OnRechazadoToggled" />
+                    </Grid>
+
+                    <VerticalStackLayout x:Name="CausaRechazoContainer" IsVisible="False" Spacing="8">
+                        <Label Text="Causa rápida" Style="{StaticResource CampoEtiqueta}" />
+                        <Border Style="{StaticResource InputContainer}">
+                            <Picker x:Name="CausaRapidaPicker"
+                                    Title="Selecciona una causa común"
+                                    SelectedIndexChanged="OnCausaRapidaChanged" />
+                        </Border>
+
+                        <Label Text="Causa de Rechazo *" Style="{StaticResource CampoEtiqueta}" />
+                        <Border Style="{StaticResource InputContainer}">
+                            <Entry x:Name="CausaRechazoEntry"
+                                   Placeholder="Describe el motivo del rechazo" />
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Guardar Bonche"
+                    Style="{StaticResource BotonPrimario}"
+                    Clicked="OnGuardarClicked" />
+
+            <Button x:Name="EliminarBtn"
+                    IsVisible="False"
+                    Text="Eliminar Bonche"
+                    Style="{StaticResource BotonPeligro}"
+                    Clicked="OnEliminarClicked" />
+
+            <Button Text="Cancelar"
+                    Style="{StaticResource BotonContorno}"
+                    Clicked="OnCancelarClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
