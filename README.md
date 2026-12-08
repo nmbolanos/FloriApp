@@ -1,9 +1,6 @@
 # FloriApp — Gestión de Empaque de Rosas
 
-Aplicación móvil multiplataforma desarrollada con **.NET MAUI (.NET 11)**, **C#**, **XAML** y **SQLite** para gestionar el empaque de rosas en una finca florícola, **100% sin conexión a internet**.
-
-
-
+Aplicación móvil multiplataforma desarrollada con **.NET MAUI (.NET 11)**, **C#**, **XAML** y **SQLite** para gestionar el empaque de rosas en una finca florícola
 ## Estructura del proyecto
 
 ```text
